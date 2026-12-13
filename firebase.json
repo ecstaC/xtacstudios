@@ -2,10 +2,52 @@
   "hosting": {
     "site": "xtacstudios",
     "public": ".",
-    "ignore": ["firebase.json", "README.md", "phantom-fist-v1.html", "**/*.apk", "**/.*", "**/node_modules/**"],
+    "ignore": [
+      "firebase.json",
+      "README.md",
+      "phantom-fist-v1.html",
+      "**/*.apk",
+      "**/.*",
+      "**/node_modules/**"
+    ],
     "cleanUrls": true,
     "headers": [
-      { "source": "**/*.@(png|jpg|svg|webp)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+      {
+        "source": "**/*.@(html|css|js)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/games",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(png|jpg|svg|webp)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
+          }
+        ]
+      }
     ]
   }
 }
