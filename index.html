@@ -92,6 +92,7 @@
           <p class="note" id="getNote"></p>
         </div>
         <div class="game-art" role="img" aria-label="The Rooftop at Dusk arena">
+          <span class="art-name">Rooftop at Dusk</span>
           <div class="roster"><span>Kage</span><span>Brute</span><span>Vesper</span></div>
         </div>
       </article>
@@ -226,7 +227,24 @@ const ARENAS = [
   ["harbor", "Harbor at Noon", "Duel"], ["snow", "Snowy Peak", "Duel"], ["heights", "Rooftop Heights", "Brawl"], ["garden", "Sky Garden", "Brawl"]
 ];
 document.getElementById("arenas").innerHTML = ARENAS.map(([id, name, mode]) =>
-  `<figure class="arena" style="margin:0"><img src="assets/arena_${id}.png" alt="${name}" loading="lazy" width="1024" height="576"><p>${name}<small>${mode}</small></p></figure>`).join("");
+  `<button class="arena" data-arena="${id}" aria-pressed="${id === 'rooftop'}" aria-label="Show ${name}"><img src="assets/arena_${id}.png" alt="" loading="lazy" width="1024" height="576"><p>${name}<small>${mode}</small></p></button>`).join("");
+{
+  // clicking a tile cross-fades the big game card to that arena
+  const art = document.querySelector(".game-art"), tiles = document.getElementById("arenas");
+  let layer = Object.assign(document.createElement("div"), { className: "layer on" });
+  layer.style.backgroundImage = "url(assets/arena_rooftop.png)"; art.prepend(layer);
+  tiles.addEventListener("click", e => {
+    const b = e.target.closest(".arena"); if (!b || b.getAttribute("aria-pressed") === "true") return;
+    const [id, name] = ARENAS.find(a => a[0] === b.dataset.arena);
+    tiles.querySelectorAll(".arena").forEach(t => t.setAttribute("aria-pressed", t === b));
+    const next = Object.assign(document.createElement("div"), { className: "layer" });
+    next.style.backgroundImage = `url(assets/arena_${id}.png)`;
+    layer.after(next); next.offsetWidth; next.classList.add("on");
+    const old = layer; layer = next; setTimeout(() => old.remove(), 700);
+    art.setAttribute("aria-label", `The ${name} arena`);
+    art.querySelector(".art-name").textContent = name;
+  });
+}
 
 /* ---------- costumes (colours from LookCatalog.cs) ---------- */
 const PALETTE = [["", "Original", null], ["crimson", "Crimson", "#E0303A"], ["gold", "Gold", "#FFC640"], ["jade", "Jade", "#35C77A"],

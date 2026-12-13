@@ -81,13 +81,18 @@ section{padding:110px 0}
 .stats dd{margin:6px 0 0;font-size:12px;color:var(--mute);letter-spacing:.04em}
 .game .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:36px}
 .game .note{font-size:12px;color:var(--mute);margin-top:12px}
-.game-art{position:relative;background:url(assets/arena_rooftop.png) center/cover}
-.game-art::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--panel) 0,rgba(20,20,22,.55) 30%,rgba(20,20,22,0) 60%)}
-.roster{position:absolute;right:28px;bottom:28px;display:flex;gap:10px}
+.game-art{position:relative;overflow:hidden;background:#0f0f12}
+.game-art .layer{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .6s ease}
+.game-art .layer.on{opacity:1}
+.art-name{position:absolute;right:28px;top:26px;z-index:2;font-size:12px;font-weight:600;letter-spacing:.04em;padding:7px 13px;border-radius:999px;background:rgba(12,12,13,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12)}
+.game-art::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--panel) 0,rgba(20,20,22,.55) 30%,rgba(20,20,22,0) 60%)}
+.roster{position:absolute;z-index:2;right:28px;bottom:28px;display:flex;gap:10px}
 .roster span{font-size:12px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(12,12,13,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12)}
 
 .arenas{margin-top:22px;display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
-.arena{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.arena{display:block;width:100%;padding:0;text-align:left;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel);transition:border-color .2s,transform .2s}
+.arena:hover{transform:translateY(-2px)}
+.arena[aria-pressed="true"]{border-color:var(--text);box-shadow:0 0 0 1px var(--text)}
 .arena img{aspect-ratio:16/9;object-fit:cover;width:100%;transition:transform .5s}
 .arena:hover img{transform:scale(1.05)}
 .arena p{margin:0;padding:10px 12px;font-size:12px;font-weight:600}
