@@ -133,7 +133,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
     <form data-step="form" hidden>
       <label class="field">Name<input name="name" required maxlength="80" autocomplete="name"></label>
       <label class="field">Email<input name="email" type="email" required maxlength="254" autocomplete="email" pattern="[^@ ]+@[^@ ]+\.[^@ ]+"><small>Use the Google account on your Android phone, so we can invite you to testing on Google Play.</small></label>
-      <label class="check"><input type="checkbox" name="terms" required><span>I accept the <a href="terms-toes-up.html" target="_blank" rel="noopener">terms and conditions</a>.</span></label>
+      <label class="check"><input type="checkbox" name="terms" required><span>I accept the XTAC Studios <a href="terms.html" target="_blank" rel="noopener">terms and conditions</a>.</span></label>
       <label class="check"><input type="checkbox" name="news"><span>Send me letters and news from XTAC Studios by email.</span></label>
       <p class="error" role="alert"></p>
       <div class="row"><button class="btn primary" type="submit">Submit</button></div>
@@ -291,7 +291,7 @@ form.addEventListener("submit", async e => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ fields: {
         name: { stringValue: name }, email: { stringValue: email }, news: { booleanValue: el.news.checked },
-        termsVersion: { stringValue: "2026-12-16" }, game: { stringValue: "toes-up" },
+        termsVersion: { stringValue: "2026-12-16-studio" }, game: { stringValue: "toes-up" },
         createdAt: { timestampValue: new Date().toISOString() }
       } })
     });

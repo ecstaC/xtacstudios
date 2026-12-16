@@ -11,7 +11,7 @@ service cloud.firestore {
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80
         && request.resource.data.news is bool
-        && request.resource.data.termsVersion == '2026-12-16'
+        && request.resource.data.termsVersion == '2026-12-16-studio'
         && request.resource.data.game == 'toes-up'
         && request.resource.data.createdAt is timestamp;
     }
