@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Explore games · XTAC Studios</title>
-<meta name="description" content="Every game from XTAC Studios in one place: Phantom Fist, Orbital Slingshot and more on the way.">
+<meta name="description" content="Every game from XTAC Studios in one place: Toes Up!, Phantom Fist, Orbital Slingshot and more on the way.">
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -137,6 +137,15 @@ const GAMES = [
     links: [{ label: "Download APK", url: "https://ecstac.github.io/xtacstudios/assets/PhantomFist.apk", primary: true, download: true }, { label: "Game page", url: "index.html#games" }]
   },
   {
+    id: "toes-up", title: "Toes Up!", status: "In development", year: 2026,
+    genres: ["Party", "Multiplayer"], platforms: "Android",
+    art: { img: "assets/toesup.jpg" },
+    blurb: "The floor is lava. Jump onto the furniture before it floods the living room, and don't be standing on the piece that melts.",
+    how: ["Run around while the floor is safe.", "When the floor cracks, jump onto furniture. You have 3 seconds.", "Stay up until the lava drains away.", "Furniture melts as the calls go on. Touch the lava and you're out."],
+    facts: [["Requires", "Android 8.0+"], ["Status", "In development"], ["Version", "0.5.0 · 49 MB"]],
+    links: [{ label: "Download APK", url: "https://github.com/ecstaC/xtacstudios/releases/download/toesup-v0.5.0/ToesUp.apk", primary: true, download: true }]
+  },
+  {
     id: "orbital-slingshot", title: "Orbital Slingshot", status: "Out now", year: 2025,
     genres: ["Arcade", "Physics"], platforms: "Android",
     art: { svg: "orbit" },
@@ -170,7 +179,7 @@ const grid = document.getElementById("grid"), chips = document.getElementById("c
 const genres = ["All", ...new Set(GAMES.flatMap(g => g.genres))];
 let genre = "All";
 
-document.getElementById("count").innerHTML = `<b>${GAMES.length}</b> games out now · more in development`;
+document.getElementById("count").innerHTML = `<b>${GAMES.filter(g => g.status === "Out now").length}</b> games out now · more in development`;
 chips.innerHTML = genres.map(g => `<button data-g="${g}" aria-pressed="${g === genre}">${g}</button>`).join("");
 
 function render() {
@@ -179,7 +188,7 @@ function render() {
     (!term || [g.title, g.blurb, ...g.genres].join(" ").toLowerCase().includes(term)));
   grid.innerHTML = list.map((g, i) => `
     <article class="card" style="animation-delay:${i * 70}ms">
-      <div class="art">${art(g)}<span class="status live">${g.status}</span></div>
+      <div class="art">${art(g)}<span class="status ${g.status === "Out now" ? "live" : ""}">${g.status}</span></div>
       <div class="body">
         <h2>${g.title}</h2>
         <div class="genres">${g.genres.map(x => `<span>${x}</span>`).join("")}</div>
