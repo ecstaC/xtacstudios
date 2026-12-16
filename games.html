@@ -48,6 +48,17 @@
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:60px 0}
 
 dialog{width:min(860px,94vw);max-height:90vh;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);overflow:auto}
+#beta{width:min(520px,94vw)}
+#beta p{color:var(--mute)}
+#beta .row{padding-top:18px}
+.field{display:block;margin-top:16px;font-size:13px;font-weight:600}
+.field input{display:block;width:100%;box-sizing:border-box;margin-top:6px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:500 16px Inter,sans-serif;padding:0 14px}
+.field small{display:block;margin-top:6px;font-weight:400;color:var(--mute)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px}
+.check input{width:18px;height:18px;margin:2px 0 0;flex:none}
+.check a{text-decoration:underline}
+#beta .error{color:#ff6b6b;margin:12px 0 0}
+#beta .error:empty{display:none}
 dialog::backdrop{background:rgba(5,5,6,.75);backdrop-filter:blur(4px)}
 dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
 .d-art{aspect-ratio:21/9;position:relative;overflow:hidden;background:#0f0f12}
@@ -111,6 +122,29 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
 
 <dialog id="detail" aria-labelledby="dTitle"></dialog>
 
+<dialog id="beta" aria-labelledby="bTitle">
+  <button class="close" aria-label="Close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="d-body">
+    <h2 id="bTitle">Toes Up! beta</h2>
+    <div data-step="ask">
+      <p>Toes Up! is still in development. Do you want to try it as a beta tester?</p>
+      <div class="row"><button class="btn primary" data-yes>Yes, count me in</button><button class="btn" data-close>Not now</button></div>
+    </div>
+    <form data-step="form" hidden>
+      <label class="field">Name<input name="name" required maxlength="80" autocomplete="name"></label>
+      <label class="field">Email<input name="email" type="email" required maxlength="254" autocomplete="email" pattern="[^@ ]+@[^@ ]+\.[^@ ]+"><small>Use the Google account on your Android phone, so we can invite you to testing on Google Play.</small></label>
+      <label class="check"><input type="checkbox" name="terms" required><span>I accept the <a href="terms-toes-up.html" target="_blank" rel="noopener">terms and conditions</a>.</span></label>
+      <label class="check"><input type="checkbox" name="news" checked><span>Send me letters and news from XTAC Studios by email.</span></label>
+      <p class="error" role="alert"></p>
+      <div class="row"><button class="btn primary" type="submit">Submit</button></div>
+    </form>
+    <div data-step="done" hidden>
+      <p>Thanks, you're signed up. Your download is ready.</p>
+      <div class="row"><a class="btn primary" href="https://github.com/ecstaC/xtacstudios/releases/download/toesup-v0.5.0/ToesUp.apk" download>Download APK (49 MB)</a></div>
+    </div>
+  </div>
+</dialog>
+
 <footer>
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Studio home">
@@ -140,10 +174,10 @@ const GAMES = [
     id: "toes-up", title: "Toes Up!", status: "In development", year: 2026,
     genres: ["Party", "Multiplayer"], platforms: "Android",
     art: { img: "assets/toesup.jpg" },
-    blurb: "The floor is lava. Jump onto the furniture before it floods the living room, and don't be standing on the piece that melts.",
+    blurb: "The floor is lava. Jump onto the furniture before it floods the living room, and don't be standing on the piece that melts. In development: try it as a beta tester.",
     how: ["Run around while the floor is safe.", "When the floor cracks, jump onto furniture. You have 3 seconds.", "Stay up until the lava drains away.", "Furniture melts as the calls go on. Touch the lava and you're out."],
     facts: [["Requires", "Android 8.0+"], ["Status", "In development"], ["Version", "0.5.0 · 49 MB"]],
-    links: [{ label: "Download APK", url: "https://github.com/ecstaC/xtacstudios/releases/download/toesup-v0.5.0/ToesUp.apk", primary: true, download: true }]
+    links: [{ label: "Try as a beta tester", beta: true, primary: true }]
   },
   {
     id: "orbital-slingshot", title: "Orbital Slingshot", status: "Out now", year: 2025,
@@ -173,7 +207,7 @@ const COVERS = {
   next: () => `<svg viewBox="0 0 193 204" aria-hidden="true"><polygon fill="#2a2a30" points="4,0 59,0 192,200 139,200"/><polygon fill="#e8333b" opacity=".55" points="139,0 192,0 131,89 107,53"/><polygon fill="#e8333b" opacity=".55" points="57,115 85,153 54,203 0,203"/></svg>`
 };
 const art = g => g.art.img ? `<img src="${g.art.img}" alt="" loading="lazy" width="1024" height="576">` : COVERS[g.art.svg]();
-const linkBtn = (l, i) => `<a class="btn ${l.primary ? "primary" : ""}" href="${l.url}" ${l.download ? "download" : ""} ${l.ext ? 'target="_blank" rel="noopener"' : ""}>${l.label}${l.ext ? " ↗" : ""}</a>`;
+const linkBtn = (l, i) => l.beta ? `<button class="btn primary" data-beta>${l.label}</button>` : `<a class="btn ${l.primary ? "primary" : ""}" href="${l.url}" ${l.download ? "download" : ""} ${l.ext ? 'target="_blank" rel="noopener"' : ""}>${l.label}${l.ext ? " ↗" : ""}</a>`;
 
 const grid = document.getElementById("grid"), chips = document.getElementById("chips"), q = document.getElementById("q"), dlg = document.getElementById("detail");
 const genres = ["All", ...new Set(GAMES.flatMap(g => g.genres))];
@@ -231,6 +265,42 @@ q.addEventListener("input", render);
 grid.addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) open(b.dataset.open); });
 dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
 render();
+
+/* ---------- beta sign-up: stored in Firestore, rules in firestore.rules ---------- */
+const TESTERS = "https://firestore.googleapis.com/v1/projects/xtacstudios-4d1b3/databases/(default)/documents/testers";
+const beta = document.getElementById("beta"), form = beta.querySelector("form");
+const step = name => beta.querySelectorAll("[data-step]").forEach(el => el.hidden = el.dataset.step !== name);
+document.addEventListener("click", e => {
+  if (!e.target.closest("[data-beta]")) return;
+  if (dlg.open) dlg.close();
+  form.reset(); form.querySelector(".error").textContent = ""; step("ask"); beta.showModal();
+});
+beta.addEventListener("click", e => {
+  if (e.target === beta || e.target.closest("[data-close]")) beta.close();
+  else if (e.target.closest("[data-yes]")) { step("form"); form.elements.name.focus(); }
+});
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const el = form.elements, error = form.querySelector(".error"), send = form.querySelector("[type=submit]");
+  const name = el.name.value.trim(), email = el.email.value.trim().toLowerCase();
+  if (!name) { error.textContent = "Please enter your name."; return; }
+  error.textContent = ""; send.disabled = true;
+  try {
+    const res = await fetch(`${TESTERS}?documentId=${encodeURIComponent(email)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fields: {
+        name: { stringValue: name }, email: { stringValue: email }, news: { booleanValue: el.news.checked },
+        termsVersion: { stringValue: "2026-12-16" }, game: { stringValue: "toes-up" },
+        createdAt: { timestampValue: new Date().toISOString() }
+      } })
+    });
+    if (!res.ok && res.status !== 409) throw new Error(res.status); // 409: this email already signed up
+    step("done");
+  } catch {
+    error.textContent = "Couldn't sign you up. Check your connection and try again.";
+  } finally { send.disabled = false; }
+});
 }
 </script>
 </body>

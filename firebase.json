@@ -8,7 +8,9 @@
       "phantom-fist-v1.html",
       "**/*.apk",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "firestore.rules",
+      "firebase-debug.log"
     ],
     "cleanUrls": true,
     "headers": [
@@ -49,5 +51,8 @@
         ]
       }
     ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
   }
 }
